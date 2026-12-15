@@ -1,10 +1,13 @@
 // tests/regression/signUp.spec.ts
 import { test } from '../../fixtures/base.fixture';
-import { signUpData } from '../../test-data/signUpData';
+import { generateSignUpData } from '../../test-data/signUpData';
 import { allure } from 'allure-playwright';
 import { expect } from '@playwright/test'
 
 test('SignUp test validuser', async ({ page, signUpPage, loginPage }) => {
+
+    const user = generateSignUpData();
+
     await allure.step('Navigate to login page', async () => {
         await page.goto('/');
     });
@@ -25,13 +28,14 @@ test('SignUp test validuser', async ({ page, signUpPage, loginPage }) => {
     });
 
     await allure.step('Fill signup form', async () => {
+        
         await signUpPage.fillSignUpForm({
-            firstName: signUpData.validSignUp.firstName,
-            lastName: signUpData.validSignUp.lastName,
-            email: signUpData.validSignUp.email,
-            password: signUpData.validSignUp.password,
-            confirmpPassword: signUpData.validSignUp.confirmPassword,
-            group: signUpData.validSignUp.group
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            password: user.password,
+            confirmpPassword: user.confirmPassword,
+            group: user.group
         });
     });
 
