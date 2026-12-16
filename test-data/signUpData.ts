@@ -4,7 +4,7 @@ export const generateSignUpData = () => {
 
     const password = 'England@123456';
 
-    const uniqueEmail = `developer_${Date.now()}_${faker.string.alphanumeric(7).toLowerCase()}@gmail.com`;
+    const uniqueEmail = `developer_${Date.now()}_${faker.string.alphanumeric(6).toLowerCase()}@gmail.com`;
     
 
     return {
