@@ -44,3 +44,30 @@ export class LoginPage {
         await this.signUpLink.click();
     }
 }
+
+
+// import {Page,Locator} from '@playwright/test';
+// import { BasePage } from './BasePage';
+
+// export class LoginPage extends BasePage {
+
+//     get emailInput(): Locator {
+//         return this.page.locator('#ctl00_PageHolder_popup_loader_txt_Username');
+//     }
+
+//     get passwordInput(): Locator {
+//         return this.page.locator('#ctl00_PageHolder_popup_loader_txt_Password');
+//     }
+
+//     get loginButton(): Locator {
+//         return this.page.locator('#ctl00_PageHolder_popup_loader_btn_Login_CD');
+//     }
+
+//     async login(email: string, password: string){
+//         await this.enterText(this.emailInput, email);
+//         await this.enterText(this.passwordInput, password);
+//         await this.clickElement(this.loginButton);
+//     }
+
+
+// }
